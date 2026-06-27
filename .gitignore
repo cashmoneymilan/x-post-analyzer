@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+venv/
+.venv/
+*.egg-info/
+
+# Data files (personal corpus - don't share)
+backend/data/*.npy
+backend/data/*.json
+backend/data/*.pkl
+
+# Node
+node_modules/
+.next/
+.DS_Store
+
+# Claude
+.claude/
+
+# Env
+.env
+.env.local

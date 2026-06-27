@@ -1,0 +1,14 @@
+# Core API
+fastapi>=0.109.0
+uvicorn[standard]>=0.27.0
+pydantic>=2.5.0
+httpx>=0.26.0
+python-dotenv>=1.0.0
+
+# ML - use latest versions for Python 3.14 compatibility
+numpy>=2.0.0
+torch>=2.0.0
+sentence-transformers>=3.0.0
+
+# Vector store - skip chromadb for now, use numpy-based similarity
+# chromadb will be added when Python 3.14 support lands

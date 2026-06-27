@@ -1,0 +1,421 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ═══════════════════════════════════════════════════════════════════
+   CYBERPUNK THEME - X POST ANALYZER
+   ═══════════════════════════════════════════════════════════════════ */
+
+@layer base {
+  :root {
+    /* Void Background */
+    --bg-void: #0a0a0f;
+    --bg-deep: #0f0f18;
+    --bg-panel: rgba(15, 15, 25, 0.9);
+    --bg-panel-solid: #12121a;
+
+    /* Refined Accent Colors (muted, premium feel) */
+    --accent-primary: #00d4aa;
+    --accent-secondary: #c084fc;
+    --accent-warning: #fbbf24;
+    --accent-danger: #f87171;
+    --accent-success: #34d399;
+
+    /* Legacy neon colors (for glitch effects only) */
+    --neon-cyan: #00d4aa;
+    --neon-magenta: #c084fc;
+    --neon-yellow: #fbbf24;
+    --neon-green: #34d399;
+    --neon-red: #f87171;
+    --neon-orange: #fb923c;
+    --neon-blue: #60a5fa;
+
+    /* Text */
+    --text-primary: #f0f0f0;
+    --text-secondary: #9ca3af;
+    --text-dim: #6b7280;
+    --text-glow: #00d4aa;
+
+    /* Subtle Glows (reduced intensity) */
+    --glow-primary: 0 0 8px rgba(0, 212, 170, 0.4);
+    --glow-secondary: 0 0 8px rgba(192, 132, 252, 0.4);
+    --glow-success: 0 0 8px rgba(52, 211, 153, 0.4);
+    --glow-danger: 0 0 8px rgba(248, 113, 113, 0.4);
+
+    /* Legacy glows (reduced) */
+    --glow-cyan: 0 0 8px rgba(0, 212, 170, 0.5);
+    --glow-magenta: 0 0 8px rgba(192, 132, 252, 0.5);
+    --glow-green: 0 0 8px rgba(52, 211, 153, 0.5);
+    --glow-red: 0 0 8px rgba(248, 113, 113, 0.5);
+
+    /* Borders */
+    --border-dim: rgba(255, 255, 255, 0.08);
+    --border-accent: rgba(0, 212, 170, 0.3);
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    font-family: 'Space Grotesk', system-ui, sans-serif;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background: var(--bg-void);
+    color: var(--text-primary);
+    min-height: 100vh;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Custom Scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--bg-void);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: var(--accent-primary);
+    border-radius: 3px;
+  }
+
+  ::selection {
+    background: var(--accent-primary);
+    color: var(--bg-void);
+  }
+}
+
+@layer components {
+  /* ═══════════════════════════════════════════════════════════════════
+     PANEL STYLES
+     ═══════════════════════════════════════════════════════════════════ */
+
+  .cyber-panel {
+    background: var(--bg-panel);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--border-dim);
+    border-radius: 4px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cyber-panel::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      135deg,
+      rgba(0, 255, 255, 0.03) 0%,
+      transparent 50%,
+      rgba(255, 0, 255, 0.03) 100%
+    );
+    pointer-events: none;
+  }
+
+  .cyber-panel-glow {
+    box-shadow:
+      0 0 1px var(--neon-cyan),
+      inset 0 0 30px rgba(0, 255, 255, 0.03);
+  }
+
+  /* ═══════════════════════════════════════════════════════════════════
+     BUTTON STYLES
+     ═══════════════════════════════════════════════════════════════════ */
+
+  .cyber-button {
+    background: transparent;
+    border: 1px solid var(--accent-primary);
+    color: var(--accent-primary);
+    padding: 12px 32px;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.2s ease;
+    border-radius: 4px;
+  }
+
+  .cyber-button::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(0, 212, 170, 0.15),
+      transparent
+    );
+    transition: left 0.4s ease;
+  }
+
+  .cyber-button:hover {
+    background: rgba(0, 212, 170, 0.1);
+    box-shadow: var(--glow-primary);
+  }
+
+  .cyber-button:hover::before {
+    left: 100%;
+  }
+
+  .cyber-button:active {
+    transform: scale(0.98);
+  }
+
+  .cyber-button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  .cyber-button-primary {
+    background: var(--accent-primary);
+    color: var(--bg-void);
+    border-color: var(--accent-primary);
+  }
+
+  .cyber-button-primary:hover {
+    background: #00e6b8;
+    box-shadow: var(--glow-primary);
+  }
+
+  /* ═══════════════════════════════════════════════════════════════════
+     INPUT STYLES
+     ═══════════════════════════════════════════════════════════════════ */
+
+  .cyber-input {
+    background: rgba(0, 0, 0, 0.4);
+    border: 1px solid var(--border-dim);
+    border-radius: 6px;
+    color: var(--text-primary);
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 15px;
+    padding: 16px;
+    width: 100%;
+    transition: all 0.2s ease;
+    resize: none;
+  }
+
+  .cyber-input:focus {
+    outline: none;
+    border-color: var(--accent-primary);
+    box-shadow: 0 0 0 2px rgba(0, 212, 170, 0.15);
+  }
+
+  .cyber-input::placeholder {
+    color: var(--text-dim);
+  }
+
+  /* ═══════════════════════════════════════════════════════════════════
+     TOGGLE STYLES
+     ═══════════════════════════════════════════════════════════════════ */
+
+  .cyber-toggle {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 16px;
+    background: rgba(0, 0, 0, 0.3);
+    border: 1px solid var(--border-dim);
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    user-select: none;
+  }
+
+  .cyber-toggle:hover {
+    border-color: var(--accent-primary);
+    background: rgba(0, 212, 170, 0.05);
+  }
+
+  .cyber-toggle.active {
+    border-color: var(--accent-primary);
+    background: rgba(0, 212, 170, 0.1);
+  }
+
+  .cyber-toggle-indicator {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    border: 2px solid var(--text-dim);
+    transition: all 0.2s ease;
+  }
+
+  .cyber-toggle.active .cyber-toggle-indicator {
+    background: var(--accent-primary);
+    border-color: var(--accent-primary);
+  }
+
+  /* ═══════════════════════════════════════════════════════════════════
+     TEXT EFFECTS
+     ═══════════════════════════════════════════════════════════════════ */
+
+  .text-glow-cyan {
+    color: var(--accent-primary);
+  }
+
+  .text-glow-magenta {
+    color: var(--accent-secondary);
+  }
+
+  .text-glow-green {
+    color: var(--accent-success);
+  }
+
+  .text-glow-red {
+    color: var(--accent-danger);
+  }
+
+  /* ═══════════════════════════════════════════════════════════════════
+     SCANLINE OVERLAY
+     ═══════════════════════════════════════════════════════════════════ */
+
+  .scanlines {
+    pointer-events: none;
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: repeating-linear-gradient(
+      0deg,
+      rgba(0, 0, 0, 0.1),
+      rgba(0, 0, 0, 0.1) 1px,
+      transparent 1px,
+      transparent 2px
+    );
+    opacity: 0.2;
+  }
+
+  /* ═══════════════════════════════════════════════════════════════════
+     GLITCH ANIMATION
+     ═══════════════════════════════════════════════════════════════════ */
+
+  @keyframes glitch {
+    0% {
+      transform: translate(0);
+      opacity: 1;
+    }
+    20% {
+      transform: translate(-2px, 2px);
+      opacity: 0.8;
+    }
+    40% {
+      transform: translate(-2px, -2px);
+      opacity: 1;
+    }
+    60% {
+      transform: translate(2px, 2px);
+      opacity: 0.8;
+    }
+    80% {
+      transform: translate(2px, -2px);
+      opacity: 1;
+    }
+    100% {
+      transform: translate(0);
+      opacity: 1;
+    }
+  }
+
+  @keyframes glitch-skew {
+    0% {
+      transform: skew(0deg);
+    }
+    20% {
+      transform: skew(-2deg);
+    }
+    40% {
+      transform: skew(2deg);
+    }
+    60% {
+      transform: skew(0deg);
+    }
+    80% {
+      transform: skew(-1deg);
+    }
+    100% {
+      transform: skew(0deg);
+    }
+  }
+
+  .glitch {
+    animation: glitch 0.3s ease-in-out infinite;
+  }
+
+  .glitch-skew {
+    animation: glitch-skew 0.5s ease-in-out infinite;
+  }
+
+  /* ═══════════════════════════════════════════════════════════════════
+     NEON BORDER ANIMATION
+     ═══════════════════════════════════════════════════════════════════ */
+
+  @keyframes border-pulse {
+    0%, 100% {
+      border-color: var(--accent-primary);
+    }
+    50% {
+      border-color: var(--accent-secondary);
+    }
+  }
+
+  .border-pulse {
+    animation: border-pulse 3s ease-in-out infinite;
+  }
+
+  /* ═══════════════════════════════════════════════════════════════════
+     SCORE COLORS
+     ═══════════════════════════════════════════════════════════════════ */
+
+  .score-high {
+    color: var(--accent-success);
+  }
+
+  .score-mid {
+    color: var(--accent-warning);
+  }
+
+  .score-low {
+    color: var(--accent-danger);
+  }
+
+  /* ═══════════════════════════════════════════════════════════════════
+     UTILITIES
+     ═══════════════════════════════════════════════════════════════════ */
+
+  .mono {
+    font-family: 'Space Mono', monospace;
+  }
+
+  .tracking-widest {
+    letter-spacing: 0.15em;
+  }
+
+  .text-gradient {
+    background: linear-gradient(90deg, var(--accent-primary), var(--accent-secondary));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+}
+
+@layer utilities {
+  .bg-void { background-color: var(--bg-void); }
+  .bg-panel { background-color: var(--bg-panel); }
+  .text-primary-accent { color: var(--accent-primary); }
+  .text-secondary-accent { color: var(--accent-secondary); }
+  .text-dim { color: var(--text-dim); }
+  .border-dim { border-color: var(--border-dim); }
+  .border-accent { border-color: var(--accent-primary); }
+}

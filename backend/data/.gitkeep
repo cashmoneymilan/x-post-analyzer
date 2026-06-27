@@ -1,0 +1,5 @@
+# Placeholder for data directory
+# Add your X archive files here:
+# - like.js (from X data archive)
+# - hydrated_tweets.json (after running hydration script)
+# - centroid.npy (after running embedding generation)
